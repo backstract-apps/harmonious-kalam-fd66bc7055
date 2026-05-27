@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: harmonious-kalam-fd66bc7055-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-533d3a-coll-d1f1e1d790b14348ab9cd09f2a8699bc/ # e.g. /infallible-naveen-... harmonious-kalam-fd66bc7055/
+  scaleTargetRef:
+    name: harmonious-kalam-fd66bc7055-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: harmonious-kalam-fd66bc7055-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
